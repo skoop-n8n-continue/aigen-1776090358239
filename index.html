@@ -1,129 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="./manifest.json">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOOTBALL LIVE | Skoop Digital Signage</title>
+    <!-- Cache Control -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Live Cricket | Skoop Digital Signage</title>
-    <link rel="stylesheet" href="styles.css?v=crkt2026">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=f001ba11">
 </head>
 <body>
-    <div id="app">
-        <!-- Background Layers for Cross-Fade -->
-        <div class="bg-layer active" id="bg-stadium" style="background-image: url('https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fcricket_stadium_bg-1776091350510.png');"></div>
-        <div class="bg-layer" id="bg-action" style="background-image: url('https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fbatsman_action-1776091436833.png');"></div>
+    <div id="bg-container">
+        <div class="bg-slide active" style="background-image: url('https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fstadium_wide-1776091931084.png');"></div>
+        <div class="bg-slide" style="background-image: url('https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Ffootball_action-1776091971727.png');"></div>
+        <div class="overlay"></div>
+    </div>
 
-        <div class="overlay">
-            <header>
-                <div class="match-info">
-                    <span class="live-tag">LIVE</span>
-                    <span class="tournament">PREMIER LEAGUE CHAMPIONSHIP</span>
+    <div class="app-container">
+        <!-- Top Scoreboard -->
+        <header class="scoreboard">
+            <div class="match-info-top">
+                <span class="live-indicator"><span class="dot"></span> LIVE</span>
+                <span class="competition">PREMIER LEAGUE</span>
+            </div>
+            <div class="match-main">
+                <div class="team home">
+                    <div class="team-logo">C</div>
+                    <span class="team-name">CITY FC</span>
                 </div>
-                <div class="venue-info">
-                    <span id="venue">SKYLINE STADIUM</span>
-                    <span id="time">14:45 LOCAL</span>
+                <div class="score-container">
+                    <span id="score-home">2</span>
+                    <span class="separator">-</span>
+                    <span id="score-away">1</span>
                 </div>
-            </header>
+                <div class="team away">
+                    <span class="team-name">UNITED SV</span>
+                    <div class="team-logo">U</div>
+                </div>
+            </div>
+            <div class="match-time-box">
+                <span id="clock">68:42</span>
+                <span id="half-indicator">2ND HALF</span>
+            </div>
+        </header>
 
-            <main>
-                <!-- Scoreboard Section -->
-                <div class="scoreboard-container">
-                    <div class="team team-a">
-                        <img src="https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fteam_a_logo-1776091373680.png" alt="Stellar Strikers" class="team-logo">
-                        <div class="team-details">
-                            <h2 class="team-name">STELLAR STRIKERS</h2>
-                            <div class="batting-status">BATTING</div>
-                        </div>
+        <!-- Main Content Layout -->
+        <main class="content-grid">
+            <!-- Left: Match Stats -->
+            <section class="panel stats-panel">
+                <h3 class="panel-title">MATCH STATISTICS</h3>
+                <div class="stat-item">
+                    <div class="stat-header">
+                        <span>POSSESSION</span>
                     </div>
-
-                    <div class="score-center">
-                        <div class="main-score">
-                            <span id="runs">184</span><span class="separator">/</span><span id="wickets">4</span>
-                        </div>
-                        <div class="overs-container">
-                            OVERS <span id="overs">18.4</span>
-                        </div>
+                    <div class="bar-container">
+                        <div id="stat-pos-home" class="bar home" style="width: 58%;"></div>
+                        <div id="stat-pos-away" class="bar away" style="width: 42%;"></div>
                     </div>
-
-                    <div class="team team-b">
-                        <div class="team-details">
-                            <h2 class="team-name">MOUNTAIN TITANS</h2>
-                            <div class="bowling-status">BOWLING</div>
-                        </div>
-                        <img src="https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fteam_b_logo-1776091409066.png" alt="Mountain Titans" class="team-logo">
+                    <div class="stat-labels">
+                        <span id="val-pos-home">58%</span>
+                        <span id="val-pos-away">42%</span>
                     </div>
                 </div>
-
-                <!-- Live Details Section -->
-                <div class="details-grid">
-                    <div class="stats-panel batsman-panel">
-                        <h3>BATTERS</h3>
-                        <div class="stat-row active-batter">
-                            <span class="name">R. Sharma*</span>
-                            <span class="runs">82 <small>(45)</small></span>
-                            <span class="boundaries">4s: 6 | 6s: 4</span>
-                        </div>
-                        <div class="stat-row">
-                            <span class="name">V. Kohli</span>
-                            <span class="runs">45 <small>(32)</small></span>
-                            <span class="boundaries">4s: 3 | 6s: 1</span>
+                <div class="stat-grid-small">
+                    <div class="small-stat">
+                        <span class="small-label">SHOTS (ON TARGET)</span>
+                        <div class="small-values">
+                            <span id="stat-shots-home">12 (5)</span>
+                            <span class="vs">VS</span>
+                            <span id="stat-shots-away">8 (3)</span>
                         </div>
                     </div>
-
-                    <div class="stats-panel bowler-panel">
-                        <h3>BOWLER</h3>
-                        <div class="stat-row active-bowler">
-                            <span class="name">K. Rabada</span>
-                            <span class="figures">3.4 - 0 - 28 - 2</span>
-                            <span class="econ">ECON: 7.63</span>
-                        </div>
-                        <div class="recent-balls">
-                            <span>1</span><span>4</span><span>.</span><span>6</span><span>W</span><span>1</span>
+                    <div class="small-stat">
+                        <span class="small-label">CORNERS</span>
+                        <div class="small-values">
+                            <span id="stat-corners-home">6</span>
+                            <span class="vs">VS</span>
+                            <span id="stat-corners-away">4</span>
                         </div>
                     </div>
-
-                    <div class="stats-panel match-context">
-                        <div class="context-item">
-                            <span class="label">CRR</span>
-                            <span class="value">9.86</span>
-                        </div>
-                        <div class="context-item">
-                            <span class="label">PROJ. SCORE</span>
-                            <span class="value">215</span>
-                        </div>
-                        <div class="context-item">
-                            <span class="label">LAST 5 OVERS</span>
-                            <span class="value">54/1</span>
+                    <div class="small-stat">
+                        <span class="small-label">FOULS</span>
+                        <div class="small-values">
+                            <span id="stat-fouls-home">9</span>
+                            <span class="vs">VS</span>
+                            <span id="stat-fouls-away">11</span>
                         </div>
                     </div>
                 </div>
-            </main>
+            </section>
 
-            <footer>
-                <div class="ticker-wrap">
-                    <div class="ticker" id="ticker-content">
-                        MATCH UPDATE: Stellar Strikers need 32 runs from 8 balls to maintain top position | NEXT MATCH: Desert Hawks vs Ocean Wave @ 19:00 | WEATHER: Sunny 28°C
+            <!-- Right: Recent Events -->
+            <section class="panel events-panel">
+                <h3 class="panel-title">MATCH EVENTS</h3>
+                <div id="event-list" class="event-list">
+                    <!-- Events will be injected here -->
+                    <div class="event-item">
+                        <span class="event-time">12'</span>
+                        <span class="event-icon goal">⚽</span>
+                        <span class="event-desc">GOAL! CITY FC - J. Silva</span>
+                    </div>
+                    <div class="event-item">
+                        <span class="event-time">44'</span>
+                        <span class="event-icon card red">🟥</span>
+                        <span class="event-desc">RED CARD! UNITED SV - T. Adams</span>
+                    </div>
+                    <div class="event-item">
+                        <span class="event-time">56'</span>
+                        <span class="event-icon goal">⚽</span>
+                        <span class="event-desc">GOAL! UNITED SV - K. Miller</span>
+                    </div>
+                    <div class="event-item">
+                        <span class="event-time">62'</span>
+                        <span class="event-icon goal">⚽</span>
+                        <span class="event-desc">GOAL! CITY FC - B. Wright</span>
                     </div>
                 </div>
-                <div class="progress-container">
-                    <div class="progress-bar" id="timer-progress"></div>
+            </section>
+        </main>
+
+        <!-- Bottom Ticker -->
+        <footer class="ticker-container">
+            <div class="ticker-label">LATEST SCORES</div>
+            <div class="ticker-content">
+                <div id="ticker-text" class="ticker-wrap">
+                    <span>REAL MADRID 2-0 BARCELONA (FT) • LIVERPOOL 1-1 MAN CITY (75') • ARSENAL 3-2 CHELSEA (FT) • BAYERN 4-0 DORTMUND (FT) • PSG 2-1 MONACO (LIVE) • NEXT: JUVENTUS VS INTER @ 20:00</span>
                 </div>
-            </footer>
+            </div>
+        </footer>
+
+        <!-- Progress Bar -->
+        <div class="transition-progress">
+            <div id="progress-bar"></div>
         </div>
     </div>
-    <script src="script.js?v=crkt2026"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js')
-          .then(function (reg) { console.log('[PWA] SW registered:', reg.scope); })
-          .catch(function (err) { console.warn('[PWA] SW registration failed:', err); });
-      });
-    }
-  </script>
+
+    <script src="script.js?v=f001ba11"></script>
 </body>
 </html>
