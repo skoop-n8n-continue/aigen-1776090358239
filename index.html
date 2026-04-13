@@ -1,74 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="./manifest.json">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Cycling Experience | Digital Signage</title>
-    <link rel="stylesheet" href="styles.css?v=c7y8l2">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>Live Cricket | Skoop Digital Signage</title>
+    <link rel="stylesheet" href="styles.css?v=crkt2026">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
     <div id="app">
         <!-- Background Layers for Cross-Fade -->
-        <div class="bg-layer active" id="bg1"></div>
-        <div class="bg-layer" id="bg2"></div>
+        <div class="bg-layer active" id="bg-stadium" style="background-image: url('https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fcricket_stadium_bg-1776091350510.png');"></div>
+        <div class="bg-layer" id="bg-action" style="background-image: url('https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fbatsman_action-1776091436833.png');"></div>
 
         <div class="overlay">
             <header>
-                <div class="logo">
-                    <svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="9" cy="9" r="2"></circle><path d="M15 12l-2-2-3 3-3-3"></path></svg>
-                    <span>VELO<strong>STREAM</strong></span>
+                <div class="match-info">
+                    <span class="live-tag">LIVE</span>
+                    <span class="tournament">PREMIER LEAGUE CHAMPIONSHIP</span>
                 </div>
-                <div class="stats-bar">
-                    <div class="stat-item">
-                        <span class="label">TEMP</span>
-                        <span class="value" id="weather-temp">22°C</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="label">WIND</span>
-                        <span class="value" id="weather-wind">12 km/h NW</span>
-                    </div>
+                <div class="venue-info">
+                    <span id="venue">SKYLINE STADIUM</span>
+                    <span id="time">14:45 LOCAL</span>
                 </div>
             </header>
 
             <main>
-                <div class="content-card" id="main-content">
-                    <h2 id="slide-subtitle">PRO PERFORMANCE</h2>
-                    <h1 id="slide-title">THE ART OF THE CLIMB</h1>
-                    <p id="slide-description">Master the steepest gradients with technique and persistence.</p>
+                <!-- Scoreboard Section -->
+                <div class="scoreboard-container">
+                    <div class="team team-a">
+                        <img src="https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fteam_a_logo-1776091373680.png" alt="Stellar Strikers" class="team-logo">
+                        <div class="team-details">
+                            <h2 class="team-name">STELLAR STRIKERS</h2>
+                            <div class="batting-status">BATTING</div>
+                        </div>
+                    </div>
+
+                    <div class="score-center">
+                        <div class="main-score">
+                            <span id="runs">184</span><span class="separator">/</span><span id="wickets">4</span>
+                        </div>
+                        <div class="overs-container">
+                            OVERS <span id="overs">18.4</span>
+                        </div>
+                    </div>
+
+                    <div class="team team-b">
+                        <div class="team-details">
+                            <h2 class="team-name">MOUNTAIN TITANS</h2>
+                            <div class="bowling-status">BOWLING</div>
+                        </div>
+                        <img src="https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fteam_b_logo-1776091409066.png" alt="Mountain Titans" class="team-logo">
+                    </div>
+                </div>
+
+                <!-- Live Details Section -->
+                <div class="details-grid">
+                    <div class="stats-panel batsman-panel">
+                        <h3>BATTERS</h3>
+                        <div class="stat-row active-batter">
+                            <span class="name">R. Sharma*</span>
+                            <span class="runs">82 <small>(45)</small></span>
+                            <span class="boundaries">4s: 6 | 6s: 4</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="name">V. Kohli</span>
+                            <span class="runs">45 <small>(32)</small></span>
+                            <span class="boundaries">4s: 3 | 6s: 1</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-panel bowler-panel">
+                        <h3>BOWLER</h3>
+                        <div class="stat-row active-bowler">
+                            <span class="name">K. Rabada</span>
+                            <span class="figures">3.4 - 0 - 28 - 2</span>
+                            <span class="econ">ECON: 7.63</span>
+                        </div>
+                        <div class="recent-balls">
+                            <span>1</span><span>4</span><span>.</span><span>6</span><span>W</span><span>1</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-panel match-context">
+                        <div class="context-item">
+                            <span class="label">CRR</span>
+                            <span class="value">9.86</span>
+                        </div>
+                        <div class="context-item">
+                            <span class="label">PROJ. SCORE</span>
+                            <span class="value">215</span>
+                        </div>
+                        <div class="context-item">
+                            <span class="label">LAST 5 OVERS</span>
+                            <span class="value">54/1</span>
+                        </div>
+                    </div>
                 </div>
             </main>
 
             <footer>
+                <div class="ticker-wrap">
+                    <div class="ticker" id="ticker-content">
+                        MATCH UPDATE: Stellar Strikers need 32 runs from 8 balls to maintain top position | NEXT MATCH: Desert Hawks vs Ocean Wave @ 19:00 | WEATHER: Sunny 28°C
+                    </div>
+                </div>
                 <div class="progress-container">
                     <div class="progress-bar" id="timer-progress"></div>
-                </div>
-                <div class="footer-info">
-                    <div class="info-group">
-                        <span class="info-label">NEXT EVENT</span>
-                        <span class="info-value" id="next-event">Giro d'Italia - Stage 12</span>
-                    </div>
-                    <div class="info-group">
-                        <span class="info-label">QUOTE</span>
-                        <span class="info-value italic" id="cycling-quote">"Ride as much or as little, or as long or as short as you feel. But ride." — Eddy Merckx</span>
-                    </div>
                 </div>
             </footer>
         </div>
     </div>
-    <script src="script.js?v=c7y8l2"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js')
-          .then(function (reg) { console.log('[PWA] SW registered:', reg.scope); })
-          .catch(function (err) { console.warn('[PWA] SW registration failed:', err); });
-      });
-    }
-  </script>
+    <script src="script.js?v=crkt2026"></script>
 </body>
 </html>

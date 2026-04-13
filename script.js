@@ -1,119 +1,144 @@
 const slides = [
     {
-        image: 'https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fhero_road-1776090597635.png',
-        subtitle: 'PRO PERFORMANCE',
-        title: 'THE ART OF THE CLIMB',
-        description: 'Master the steepest gradients with technique, persistence, and the right gear.',
-        quote: '"Ride as much or as little, or as long or as short as you feel. But ride." — Eddy Merckx',
-        event: "Giro d'Italia - Stage 12"
+        bgId: 'bg-stadium',
+        view: 'live-score'
     },
     {
-        image: 'https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fhero_mtb-1776090616575.png',
-        subtitle: 'TRAIL ADVENTURE',
-        title: 'BEYOND THE ASPHALT',
-        description: 'Explore the wild side of cycling. Technical trails and breathtaking views await.',
-        quote: '"Life is like riding a bicycle. To keep your balance, you must keep moving." — Albert Einstein',
-        event: "UCI Mountain Bike World Series"
-    },
-    {
-        image: 'https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fbike_tech-1776090656793.png',
-        subtitle: 'PRECISION ENGINEERING',
-        title: 'MECHANICAL PERFECTION',
-        description: 'The intersection of aerodynamics, carbon fiber, and electronic shifting technology.',
-        quote: '"It never gets easier, you just go faster." — Greg LeMond',
-        event: "Tech Expo: Future of Velo"
-    },
-    {
-        image: 'https://skoop-dev-code-agent.s3.us-east-1.amazonaws.com/skoop-n8n-continue%2Faigen-1776090358239%2Fassets%2Fscenic_route-1776090673252.png',
-        subtitle: 'COASTAL EXPLORER',
-        title: 'ENDLESS HORIZONS',
-        description: 'Discover the world\'s most beautiful cycling routes along the Mediterranean coast.',
-        quote: '"Cycling is the closest we can come to flying." — Unknown',
-        event: "L'Eroica Classic Ride"
+        bgId: 'bg-action',
+        view: 'key-stats'
     }
 ];
 
-let currentSlide = 0;
-const slideDuration = 8000; // 8 seconds per slide
+let currentSlideIndex = 0;
+const slideDuration = 10000; // 10 seconds
 let startTime = Date.now();
 
-const bg1 = document.getElementById('bg1');
-const bg2 = document.getElementById('bg2');
-const content = document.getElementById('main-content');
-const subtitle = document.getElementById('slide-subtitle');
-const title = document.getElementById('slide-title');
-const description = document.getElementById('slide-description');
-const quote = document.getElementById('cycling-quote');
-const nextEvent = document.getElementById('next-event');
-const progressBar = document.getElementById('timer-progress');
+// Match Data (Mock)
+const matchData = {
+    teamA: "STELLAR STRIKERS",
+    teamB: "MOUNTAIN TITANS",
+    runs: 184,
+    wickets: 4,
+    overs: 18.4,
+    target: 215,
+    crr: 9.86,
+    rrr: 14.5,
+    batters: [
+        { name: "R. Sharma*", runs: 82, balls: 45, fours: 6, sixes: 4 },
+        { name: "V. Kohli", runs: 45, balls: 32, fours: 3, sixes: 1 }
+    ],
+    bowler: { name: "K. Rabada", overs: 3.4, maidens: 0, runs: 28, wickets: 2, econ: 7.63 },
+    recentBalls: ['1', '4', '.', '6', 'W', '1']
+};
 
-// Weather mock updates
-const temps = ['18°C', '20°C', '22°C', '21°C', '19°C'];
-const winds = ['8 km/h N', '12 km/h NW', '15 km/h W', '10 km/h SW'];
+function updateUI() {
+    // Update Score
+    document.getElementById('runs').textContent = matchData.runs;
+    document.getElementById('wickets').textContent = matchData.wickets;
+    document.getElementById('overs').textContent = matchData.overs.toFixed(1);
 
-function updateWeather() {
-    document.getElementById('weather-temp').textContent = temps[Math.floor(Math.random() * temps.length)];
-    document.getElementById('weather-wind').textContent = winds[Math.floor(Math.random() * winds.length)];
+    // Update Batters
+    const batterPanel = document.querySelector('.batsman-panel');
+    const batterRows = batterPanel.querySelectorAll('.stat-row');
+    matchData.batters.forEach((b, i) => {
+        if (batterRows[i]) {
+            batterRows[i].querySelector('.name').textContent = b.name;
+            batterRows[i].querySelector('.runs').innerHTML = `${b.runs} <small>(${b.balls})</small>`;
+            if (batterRows[i].querySelector('.boundaries')) {
+                batterRows[i].querySelector('.boundaries').textContent = `4s: ${b.fours} | 6s: ${b.sixes}`;
+            }
+        }
+    });
+
+    // Update Bowler
+    const activeBowler = document.querySelector('.active-bowler');
+    activeBowler.querySelector('.name').textContent = matchData.bowler.name;
+    activeBowler.querySelector('.figures').textContent = `${matchData.bowler.overs} - ${matchData.bowler.maidens} - ${matchData.bowler.runs} - ${matchData.bowler.wickets}`;
+    activeBowler.querySelector('.econ').textContent = `ECON: ${matchData.bowler.econ}`;
+
+    // Update Recent Balls
+    const ballContainer = document.querySelector('.recent-balls');
+    ballContainer.innerHTML = matchData.recentBalls.map(b => `<span>${b}</span>`).join('');
 }
 
-function updateSlide() {
-    const slide = slides[currentSlide];
+function simulateMatch() {
+    // Randomly update match data every few seconds
+    const outcomes = ['1', '2', '4', '6', '.', 'W', '1', '1'];
+    const outcome = outcomes[Math.floor(Math.random() * outcomes.length)];
 
-    // Cross-fade backgrounds
-    const activeBg = bg1.classList.contains('active') ? bg1 : bg2;
-    const inactiveBg = bg1.classList.contains('active') ? bg2 : bg1;
+    matchData.recentBalls.shift();
+    matchData.recentBalls.push(outcome);
 
-    inactiveBg.style.backgroundImage = `url('${slide.image}')`;
-
-    // Animate content out
-    content.classList.add('fade-out');
-
-    setTimeout(() => {
-        // Switch background
-        activeBg.classList.remove('active');
-        inactiveBg.classList.add('active');
-
-        // Update text
-        subtitle.textContent = slide.subtitle;
-        title.textContent = slide.title;
-        description.textContent = slide.description;
-        quote.textContent = slide.quote;
-        nextEvent.textContent = slide.event;
-
-        // Animate content in
-        content.classList.remove('fade-out');
-        content.classList.add('fade-in');
-
-        setTimeout(() => {
-            content.classList.remove('fade-in');
-        }, 800);
-    }, 500);
-
-    currentSlide = (currentSlide + 1) % slides.length;
-    startTime = Date.now();
-    updateWeather();
-}
-
-function animateProgress() {
-    const elapsed = Date.now() - startTime;
-    const progress = (elapsed / slideDuration) * 100;
-    progressBar.style.width = `${Math.min(progress, 100)}%`;
-
-    if (elapsed >= slideDuration) {
-        updateSlide();
+    if (outcome === 'W') {
+        matchData.wickets++;
+        matchData.batters[0].runs = 0;
+        matchData.batters[0].balls = 0;
+        matchData.batters[0].fours = 0;
+        matchData.batters[0].sixes = 0;
+        matchData.batters[0].name = "New Batter";
+    } else if (outcome !== '.') {
+        const runs = parseInt(outcome);
+        matchData.runs += runs;
+        matchData.batters[0].runs += runs;
+        matchData.batters[0].balls++;
+        if (runs === 4) matchData.batters[0].fours++;
+        if (runs === 6) matchData.batters[0].sixes++;
+    } else {
+        matchData.batters[0].balls++;
     }
 
-    requestAnimationFrame(animateProgress);
+    matchData.overs += 0.1;
+    if (matchData.overs % 1 >= 0.6) {
+        matchData.overs = Math.floor(matchData.overs) + 1;
+    }
+
+    updateUI();
+}
+
+function switchSlide() {
+    const bgStadium = document.getElementById('bg-stadium');
+    const bgAction = document.getElementById('bg-action');
+
+    currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+    const currentSlide = slides[currentSlideIndex];
+
+    if (currentSlide.bgId === 'bg-stadium') {
+        bgStadium.classList.add('active');
+        bgAction.classList.remove('active');
+    } else {
+        bgStadium.classList.remove('active');
+        bgAction.classList.add('active');
+    }
+
+    startTime = Date.now();
+}
+
+function animate() {
+    const elapsed = Date.now() - startTime;
+    const progress = (elapsed / slideDuration) * 100;
+    document.getElementById('timer-progress').style.width = `${Math.min(progress, 100)}%`;
+
+    if (elapsed >= slideDuration) {
+        switchSlide();
+    }
+
+    requestAnimationFrame(animate);
 }
 
 // Initial setup
-bg1.style.backgroundImage = `url('${slides[0].image}')`;
-updateSlide(); // Start first slide
-animateProgress();
+updateUI();
+animate();
+setInterval(simulateMatch, 3000);
 
-// LocalStorage fallback mock (per requirements)
-function saveSession() {
-    localStorage.setItem('last_cycling_slide', currentSlide);
-    localStorage.setItem('last_update', Date.now());
+// Cache bursting logic for tickers/updates (simulated)
+function updateTicker() {
+    const ticker = document.getElementById('ticker-content');
+    const updates = [
+        "MATCH UPDATE: Stellar Strikers need 32 runs from 8 balls to maintain top position",
+        "UPCOMING: Grand Finale - Titans vs Strikers, Sunday 18:00",
+        "PLAYER SPOTLIGHT: R. Sharma completes his 5th half-century of the season!",
+        "WEATHER REPORT: Clear skies at Skyline Stadium, 28°C humidity 45%"
+    ];
+    ticker.textContent = updates[Math.floor(Math.random() * updates.length)];
 }
-setInterval(saveSession, 5000);
+setInterval(updateTicker, 15000);
